@@ -4,74 +4,143 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Roblox Oyun</title>
+<title>Roblox - Kayıt Ol</title>
 <style>
+* { box-sizing: border-box; }
+
 body {
-  background: #191b25;
+  margin: 0;
+  background: #f2f4f5;
+  color: #272930;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: #252830;
   color: white;
-  font-family: Arial;
+  padding: 18px 25px;
+  font-size: 25px;
+  font-weight: bold;
+}
+
+main {
+  max-width: 410px;
+  margin: 35px auto;
+  padding: 28px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 3px 15px #00000012;
+}
+
+h2 {
   text-align: center;
-  padding: 35px 15px;
+  margin-top: 0;
 }
-.panel {
-  background: #292d3a;
-  max-width: 350px;
-  margin: auto;
-  padding: 25px;
-  border-radius: 15px;
+
+label {
+  display: block;
+  font-size: 13px;
+  margin: 15px 0 7px;
+  font-weight: bold;
 }
-input {
-  box-sizing: border-box;
+
+input, select {
   width: 100%;
-  padding: 14px;
-  margin: 8px 0;
-  border-radius: 8px;
-  border: 0;
+  padding: 13px;
+  border: 1px solid #c9cbd0;
+  border-radius: 7px;
+  background: white;
+  font-size: 15px;
 }
+
 button {
   width: 100%;
-  padding: 14px;
-  margin-top: 12px;
-  background: #087cff;
-  color: white;
-  border: 0;
+  margin-top: 22px;
+  padding: 15px;
+  border: none;
   border-radius: 8px;
-  font-size: 17px;
+  background: #335fff;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+button:active {
+  background: #2448cc;
+}
+
+#message {
+  text-align: center;
+  margin-top: 18px;
+  font-weight: bold;
+}
+.demo {
+  text-align: center;
+  color: #666;
+  font-size: 12px;
+  margin-top: 20px;
 }
 </style>
 </head>
-<body>
-<div class="panel">
-<h1>ROBLOX</h1>
-<h3>Hesap Oluştur</h3>
 
-<input id="username" placeholder="Demo kullanıcı adı">
+<body>
+<header>ROBLOX</header>
+
+<main>
+<h2>Hesap Oluştur</h2>
+
+<label>Doğum Tarihi</label>
+<input type="date" id="birth">
+
+<label>Kullanıcı Adı</label>
+<input id="username"
+placeholder="Demo kullanıcı adı">
+
+<label>Demo Şifre</label>
 <input id="password" type="password"
 placeholder="Demo şifre">
 
-<p>Devam edersen genel IP adresinin paylaşılacağını kabul etmiş olursun.</p>
+<label>Cinsiyet</label>
+<select id="gender">
+<option value="">Seçiniz</option>
+<option>Erkek</option>
+<option>Kadın</option>
+<option>Belirtmek istemiyorum</option>
+</select>
 
-<button onclick="register()">KAYIT OL</button>
-<p id="result"></p>
-</div>
+<button onclick="register()">KAYDOL</button>
+
+<div id="message"></div>
+
+<p class="demo">
+Bağımsız Roblox temalı demo sayfasıdır.
+Gerçek Roblox hesabı oluşturmaz.
+</p>
+</main>
 
 <script>
-async function register() {
-  const result = document.getElementById("result");
-  const username = document.getElementById("username").value;
-  const password = document.getElementById("password").value;
+function register() {
+  const username =
+    document.getElementById("username").value;
+  const password =
+    document.getElementById("password").value;
+  const birth =
+    document.getElementById("birth").value;
+  const gender =
+    document.getElementById("gender").value;
 
-  if (!username || !password) {
-    result.textContent = "Alanları doldur.";
+  const message =
+    document.getElementById("message");
+
+  if (!username || !password || !birth || !gender) {
+    message.textContent = "Lütfen alanları doldur.";
     return;
   }
 
-  result.textContent = "Kayıt tamamlandı! 🎮";
-
-  // Gerçek Roblox hesap bilgileri kullanılmamalıdır.
-  // Bu demo bilgileri sunucuya göndermez ve saklamaz.
+  message.textContent = "Demo kaydın tamamlandı! 🎮";
 }
 </script>
 </body>
 </html>
+
 
