@@ -4,90 +4,96 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Güney IP Test</title>
+<title>Game Furs</title>
 <style>
-body {
-  margin: 0;
-  background: #101827;
-  color: white;
-  font-family: Arial, sans-serif;
-  text-align: center;
+*{box-sizing:border-box}
+body{
+ background:#090b12;
+ color:white;
+ font-family:Arial;
+ text-align:center;
+ padding:35px 15px;
 }
-main {
-  max-width: 420px;
-  margin: 65px auto;
-  padding: 25px;
+.container{
+ max-width:390px;
+ margin:50px auto;
+ background:#171b28;
+ padding:28px;
+ border-radius:18px;
+ border:1px solid #34394b;
 }
-h1 { color: #55e6a5; }
-.card {
-  background: #202e42;
-  padding: 25px;
-  margin: 20px 0;
-  border-radius: 16px;
+h1{color:#ff4141;font-size:38px}
+input,button{
+ width:100%;
+ padding:15px;
+ margin-top:15px;
+ border:0;
+ border-radius:9px;
+ font-size:16px;
 }
-.ip {
-  font-size: 25px;
-  color: #55e6a5;
-  overflow-wrap: anywhere;
+button{
+ background:#e52c39;
+ color:white;
+ font-weight:bold;
+ cursor:pointer;
 }
-.count {
-  font-size: 35px;
-  font-weight: bold;
+#status{margin-top:22px;line-height:2}
+.error{
+ color:#ff4545;
+ background:#35151b;
+ padding:12px;
+ border-radius:8px;
+ margin-top:12px;
 }
-small { color: #bdc9d8; }
+.hidden{display:none}
 </style>
 </head>
 <body>
-<main>
-<h1>GÜNEY IP TEST</h1>
-<p>IP adresini öğren!</p>
 
-<div class="card">
-<h3>Senin IP adresin</h3>
-<div class="ip" id="ip">Yükleniyor...</div>
-<small>IP adresin yalnızca bu ekranda gösterilir.</small>
+<div class="container">
+<h1>GAME FURS</h1>
+<p>Oyuna başlamak için kullanıcı adını gir.</p>
+
+<div id="login">
+<input id="username"
+placeholder="Kullanıcı adın..."
+maxlength="20">
+<button onclick="startGame()">OYUNA BAŞLA</button>
 </div>
 
-<div class="card">
-<h3>Toplam ziyaretçi</h3>
-<div class="count" id="visitors">Yükleniyor...</div>
+<div id="status"></div>
+<div id="errors"></div>
 </div>
 
-<p>Güney IP Test © 2026</p>
-</main>
-
 <script>
-fetch("https://api.ipify.org?format=json")
-.then(r => r.json())
-.then(data => {
-  document.getElementById("ip").textContent = data.ip;
-})
-.catch(() => {
-  document.getElementById("ip").textContent =
-  "IP alınamadı";
-});
+function startGame(){
+ const name=document.getElementById("username").value.trim();
+
+ if(!name){
+ alert("Lütfen kullanıcı adı gir!");
+ return;
+ }
+
+ document.getElementById("login").classList.add("hidden");
+
+ document.getElementById("status").innerHTML=
+ "Hoş geldin "+name+"!<br>Başarıyla oyuna yönlendiriliyorsun...";
+
+ setTimeout(()=>{
+ document.getElementById("status").innerHTML=
+ "<h2>GİRİŞ TAMAMLANDI</h2>"+
+ "Kullanıcı adı: "+name;
+ document.getElementById("errors").innerHTML=
+ '<div class="error">⚠ GAME FURS DEMO</div>'+
+ '<div class="error">IP kaydı yapılmadı.</div>'+
+ '<div class="error">Bu bir test ekranıdır.</div>';
+ },3000);
+}
 </script>
 
-<script async src="https://cdn.jsdelivr.net/npm/counterapi/dist/counter.browser.min.js"></script>
-<script>
-window.addEventListener("load", () => {
-  const counter = new Counter({
-    workspace: "GUNEY-WORKSPACE"
-  });
-
-  counter.up("ziyaretler")
-  .then(result => {
-    document.getElementById("visitors").textContent =
-    result.value;
-  })
-  .catch(() => {
-    document.getElementById("visitors").textContent =
-    "Sayaç ayarlanıyor";
-  });
-});
-</script>
 </body>
 </html>
+
 
 
 
